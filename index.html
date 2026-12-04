@@ -120,7 +120,7 @@ main>section{scroll-margin-top:105px}
 .scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));transform:scaleX(0);transform-origin:left}
 .hero{min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.76fr);align-items:center;gap:clamp(38px,7vw,100px);padding:48px 0 70px}
 .hero-copy{animation:hero-arrive .8s var(--ease) both}
-.hero-visual{animation:hero-arrive .9s .12s var(--ease) both}
+.profile-panel{animation:hero-arrive .9s .12s var(--ease) both}
 @keyframes hero-arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .section-label{color:var(--teal);font:500 .72rem var(--mono);text-transform:uppercase}
 h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.4rem,8.2vw,7.7rem);font-weight:400;line-height:.84;letter-spacing:-.025em;color:var(--text)}
@@ -149,31 +149,15 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.4rem,8.2vw,7.7
 .hero-link:hover{color:var(--accent)}
 .hero-link svg{width:16px;height:16px;transition:transform .25s var(--ease)}
 .hero-link:hover svg{transform:translateX(4px)}
-.hero-visual{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:440px;padding:clamp(22px,3vw,30px);overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));border-radius:16px;background:radial-gradient(ellipse at 84% 21%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 45%),linear-gradient(145deg,color-mix(in srgb,var(--surface) 88%,var(--accent)),var(--surface) 78%);box-shadow:0 24px 70px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.05)}
-.hero-visual::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:38px 38px;opacity:.22;mask-image:linear-gradient(180deg,#000,transparent 92%)}
-.hero-visual::after{content:"";position:absolute;z-index:-1;top:-145px;right:-115px;width:280px;height:280px;border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);border-radius:50%;box-shadow:0 0 0 28px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 58px color-mix(in srgb,var(--accent) 4%,transparent);pointer-events:none}
-.visual-topline,.visual-method{display:flex;align-items:center;gap:12px}
-.visual-topline{justify-content:space-between}
-.visual-label,.visual-mark,.visual-kicker,.visual-method{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase}
-.visual-label{display:flex;align-items:center;gap:9px;color:var(--muted)}
-.visual-indicator{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent)}
-.visual-mark{color:var(--muted)}
-.visual-body{position:relative;padding-top:22px}
-.visual-kicker{color:var(--teal)}
-.visual-title{margin-top:10px;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(2.2rem,4vw,3.2rem);line-height:.98;letter-spacing:-.025em}
-.visual-title em{color:var(--accent);font-weight:400}
-.visual-chart{display:block;width:100%;height:auto;margin-top:18px;overflow:visible}
-.visual-chart-grid{stroke:var(--line);stroke-width:1}
-.visual-chart-area{fill:url(#visual-chart-fill)}
-.visual-chart-line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.visual-chart-guide{stroke:color-mix(in srgb,var(--accent) 48%,transparent);stroke-width:1;stroke-dasharray:4 6}
-.visual-chart-point{fill:var(--accent);stroke:var(--surface);stroke-width:5}
-.visual-method{gap:9px;color:var(--muted);font-size:.58rem;letter-spacing:.07em}
-.visual-method-line{height:1px;flex:1;background:linear-gradient(90deg,var(--line),var(--accent),var(--line))}
-@media(prefers-reduced-motion:no-preference){
-  .visual-chart-line{stroke-dasharray:900;stroke-dashoffset:900;animation:signal-draw 1.15s .42s var(--ease) forwards}
-  @keyframes signal-draw{to{stroke-dashoffset:0}}
-}
+.profile-panel{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-self:center;min-height:340px;padding:clamp(24px,3vw,34px);overflow:hidden;border:1px solid color-mix(in srgb,var(--line) 88%,transparent);border-radius:14px;background:radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 46%),color-mix(in srgb,var(--surface) 28%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.profile-panel::before{content:"";position:absolute;top:0;left:clamp(24px,3vw,34px);width:38px;height:2px;background:var(--accent);opacity:.8}
+.profile-panel::after{content:"";position:absolute;z-index:-1;top:-120px;right:-120px;width:240px;height:240px;border:1px solid color-mix(in srgb,var(--accent) 13%,transparent);border-radius:50%;box-shadow:0 0 0 30px color-mix(in srgb,var(--accent) 3%,transparent),0 0 0 60px color-mix(in srgb,var(--accent) 2%,transparent);pointer-events:none}
+.profile-panel-heading{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:var(--muted);font:500 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.profile-panel-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent)}
+.profile-facts{position:relative}
+.profile-fact{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:start;gap:16px;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--line) 82%,transparent)}
+.profile-fact dt{padding-top:2px;color:var(--muted);font:400 .64rem var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.profile-fact dd{color:var(--text);font-size:.9rem;font-weight:600;line-height:1.5}
 .opportunity-status{display:inline-flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin-top:20px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--pill);color:var(--text);font-size:.78rem;font-weight:700;line-height:1.2}
 .opportunity-pulse{position:relative;width:9px;height:9px;flex:none;border-radius:50%;background:#dceee2}
 .opportunity-pulse::after{content:"";position:absolute;inset:-3px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:50%}
@@ -299,11 +283,9 @@ footer a{color:var(--teal);font-weight:500}
   .resume-dialog-title{font-size:.78rem}
   .resume-dialog-actions{gap:10px}
   .resume-download{font-size:.78rem}
-  .hero-visual{min-height:340px;padding:22px}
-  .visual-body{padding-top:18px}
-  .visual-title{font-size:2.55rem}
-  .visual-chart{margin-top:12px}
-  .visual-method{gap:7px;font-size:.53rem}
+  .profile-panel{min-height:320px;padding:24px}
+  .profile-panel::before{left:24px}
+  .profile-fact{grid-template-columns:82px minmax(0,1fr);gap:12px;padding:15px 0}
   .section{grid-template-columns:1fr;gap:24px;padding:62px 0}
   .education-layout{grid-template-columns:1fr;gap:20px}
   .education-previous{padding:18px 0 0;border-top:1px solid var(--line);border-left:0}
@@ -333,7 +315,7 @@ footer a{color:var(--teal);font-weight:500}
   .bg,.cursor-fluid,.scroll-progress,.top,.back-top{display:none!important}
   main{max-width:none;padding:0}
   .hero{min-height:0;padding:24px 0 36px}
-  .hero-copy,.hero-visual{animation:none}
+  .hero-copy,.profile-panel{animation:none}
   .section,.section#contact{break-inside:avoid;padding:28px 0;margin:0;border:0;border-top:1px solid #bbb;border-radius:0;background:none;box-shadow:none;backdrop-filter:none}
   .section-heading{position:static}
   .section#contact .section-heading,.section#contact .section-content{position:static}
@@ -411,36 +393,13 @@ footer a{color:var(--teal);font-weight:500}
         <a class="hero-link" href="#experience">Explore experience<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <aside class="hero-visual" aria-label="An illustration of turning data into insight">
-      <div class="visual-topline">
-        <span class="visual-label"><span class="visual-indicator" aria-hidden="true"></span>Economics / Data</span>
-        <span class="visual-mark" aria-hidden="true">01 — 03</span>
-      </div>
-      <div class="visual-body">
-        <p class="visual-kicker">A way of thinking</p>
-        <p class="visual-title">Find the signal.<br><em>Understand the why.</em></p>
-        <svg class="visual-chart" viewBox="0 0 520 220" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="visual-chart-fill" x1="260" y1="24" x2="260" y2="206" gradientUnits="userSpaceOnUse">
-              <stop stop-color="var(--accent)" stop-opacity=".26"/>
-              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g class="visual-chart-grid">
-            <path d="M20 34.5H500M20 78.5H500M20 122.5H500M20 166.5H500"/>
-            <path d="M80.5 24V190M160.5 24V190M240.5 24V190M320.5 24V190M400.5 24V190M480.5 24V190"/>
-          </g>
-          <path class="visual-chart-area" d="M20 160C57 153 72 126 107 134C142 142 154 102 190 111C223 119 239 138 269 112C301 84 317 96 348 101C378 106 395 62 425 76C454 89 468 45 500 34V190H20V160Z"/>
-          <path class="visual-chart-guide" d="M500 34V190"/>
-          <path class="visual-chart-line" d="M20 160C57 153 72 126 107 134C142 142 154 102 190 111C223 119 239 138 269 112C301 84 317 96 348 101C378 106 395 62 425 76C454 89 468 45 500 34"/>
-          <circle class="visual-chart-point" cx="500" cy="34" r="7"/>
-        </svg>
-      </div>
-      <div class="visual-method" aria-label="Observe, model, interpret">
-        <span>Observe</span><span class="visual-method-line" aria-hidden="true"></span>
-        <span>Model</span><span class="visual-method-line" aria-hidden="true"></span>
-        <span>Interpret</span>
-      </div>
+    <aside class="profile-panel" aria-label="Profile snapshot">
+      <div class="profile-panel-heading"><span class="profile-panel-dot" aria-hidden="true"></span>Profile snapshot</div>
+      <dl class="profile-facts">
+        <div class="profile-fact"><dt>Location</dt><dd>Bengaluru, India</dd></div>
+        <div class="profile-fact"><dt>Education</dt><dd>B.Sc. Economics with Data Science</dd></div>
+        <div class="profile-fact"><dt>University</dt><dd>CHRIST (Deemed to be University)</dd></div>
+      </dl>
     </aside>
   </section>
 

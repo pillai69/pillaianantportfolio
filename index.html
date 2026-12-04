@@ -136,6 +136,16 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.4rem,8.2vw,7.7
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:28px}
 .resume{display:inline-flex;align-items:center;justify-self:start;padding:12px 19px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:var(--accent-ink);font-size:.88rem;font-weight:700;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
 .resume:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(40,107,80,.2)}
+.resume-dialog{width:min(1000px,calc(100vw - 32px));height:min(90svh,900px);max-width:none;max-height:none;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.32)}
+.resume-dialog[open]{display:flex;flex-direction:column}
+.resume-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.resume-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:12px 16px;border-bottom:1px solid var(--line)}
+.resume-dialog-title{font-size:.9rem;font-weight:700}
+.resume-dialog-actions{display:flex;align-items:center;gap:16px}
+.resume-download{color:var(--accent);font-size:.86rem;font-weight:700}
+.resume-download:hover{text-decoration:underline}
+.resume-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font-size:1.2rem;line-height:1}
+.resume-viewer{display:block;width:100%;flex:1;min-height:0;border:0;background:var(--surface)}
 .hero-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;font-weight:600;transition:color .25s var(--ease)}
 .hero-link:hover{color:var(--accent)}
 .hero-link svg{width:16px;height:16px;transition:transform .25s var(--ease)}
@@ -264,6 +274,11 @@ footer a{color:var(--teal);font-weight:500}
   h1{font-size:4.7rem}
   .lead{margin-top:18px}
   .hero-actions{gap:18px;margin-top:22px}
+  .resume-dialog{width:calc(100vw - 20px);height:88svh}
+  .resume-dialog-header{padding:10px 12px}
+  .resume-dialog-title{font-size:.78rem}
+  .resume-dialog-actions{gap:10px}
+  .resume-download{font-size:.78rem}
   .hero-notes{padding:14px 0 14px 18px;border-left:1px solid var(--line);border-radius:0}
   .profile-row{grid-template-columns:86px minmax(0,1fr);gap:12px;padding:15px 0}
   .section{grid-template-columns:1fr;gap:24px;padding:62px 0}
@@ -348,6 +363,17 @@ footer a{color:var(--teal);font-weight:500}
   </div>
 </header>
 
+<dialog class="resume-dialog" id="resume-dialog" aria-labelledby="resume-dialog-title">
+  <div class="resume-dialog-header">
+    <h2 class="resume-dialog-title" id="resume-dialog-title">Anant Pillai résumé</h2>
+    <div class="resume-dialog-actions">
+      <a class="resume-download" href="resume.pdf" download="Anant-Pillai-Resume.pdf">Download PDF</a>
+      <button class="resume-close" id="resume-close" type="button" aria-label="Close résumé viewer">×</button>
+    </div>
+  </div>
+  <iframe class="resume-viewer" data-src="resume.pdf#view=FitH" title="Anant Pillai résumé PDF">Your browser can’t display PDFs. <a href="resume.pdf">Download the résumé.</a></iframe>
+</dialog>
+
 <main>
 
   <!-- ABOUT -->
@@ -358,7 +384,7 @@ footer a{color:var(--teal);font-weight:500}
       <p class="lead muted">I’m looking for internships in investment research, quantitative finance and data analysis.</p>
       <p class="opportunity-status"><span class="opportunity-pulse" aria-hidden="true"></span>Open to internships</p>
       <div class="hero-actions">
-        <a class="resume" href="https://drive.google.com/file/d/1u3AGbZtJ2V6T__NLM51OZVsogVL8Agx3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Click here for resume</a>
+        <button class="resume" id="open-resume" type="button">View résumé</button>
         <a class="hero-link" href="#experience">Explore experience<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -458,6 +484,18 @@ footer a{color:var(--teal);font-weight:500}
   var links = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var slider = document.getElementById("slider");
   var activeId = "";
+  var resumeDialog = document.getElementById("resume-dialog");
+  var resumeFrame = resumeDialog.querySelector("iframe");
+  document.getElementById("open-resume").addEventListener("click", function () {
+    if (!resumeFrame.hasAttribute("src")) resumeFrame.setAttribute("src", resumeFrame.getAttribute("data-src"));
+    resumeDialog.showModal();
+  });
+  document.getElementById("resume-close").addEventListener("click", function () {
+    resumeDialog.close();
+  });
+  resumeDialog.addEventListener("click", function (event) {
+    if (event.target === resumeDialog) resumeDialog.close();
+  });
   document.getElementById("year").textContent = new Date().getFullYear();
 
   var themeToggle = document.getElementById("theme-toggle");

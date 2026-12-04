@@ -136,12 +136,12 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.4rem,8.2vw,7.7
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:28px}
 .resume{display:inline-flex;align-items:center;justify-self:start;padding:12px 19px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:var(--accent-ink);font-size:.88rem;font-weight:700;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
 .resume:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(40,107,80,.2)}
-.resume-dialog{width:min(1000px,calc(100vw - 32px));height:min(90svh,900px);max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.32);opacity:0;transform:translateY(12px) scale(.985);transition:opacity .22s ease,transform .22s var(--ease),display .22s allow-discrete,overlay .22s allow-discrete}
-.resume-dialog[open]{display:flex;flex-direction:column;opacity:1;transform:translateY(0) scale(1)}
+.resume-dialog{width:min(1000px,calc(100vw - 32px));height:min(90svh,900px);max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.32);opacity:0;transform:scale(var(--resume-scale-x,.1),var(--resume-scale-y,.1));transform-origin:center;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1.25,.36,1),border-radius .5s var(--ease),display .5s allow-discrete,overlay .5s allow-discrete}
+.resume-dialog[open]{display:flex;flex-direction:column;opacity:1;transform:scale(1);border-radius:12px}
 .resume-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px);opacity:0;transition:opacity .22s ease,display .22s allow-discrete,overlay .22s allow-discrete}
 .resume-dialog[open]::backdrop{opacity:1}
 @starting-style{
-  .resume-dialog[open]{opacity:0;transform:translateY(12px) scale(.985)}
+  .resume-dialog[open]{opacity:0;transform:scale(var(--resume-scale-x,.1),var(--resume-scale-y,.1));border-radius:5px}
   .resume-dialog[open]::backdrop{opacity:0}
 }
 .resume-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:12px 16px;border-bottom:1px solid var(--line)}
@@ -491,7 +491,19 @@ footer a{color:var(--teal);font-weight:500}
   var activeId = "";
   var resumeDialog = document.getElementById("resume-dialog");
   var resumeFrame = resumeDialog.querySelector("iframe");
-  document.getElementById("open-resume").addEventListener("click", function () {
+  var resumeTrigger = document.getElementById("open-resume");
+  resumeTrigger.addEventListener("click", function () {
+    var triggerRect = resumeTrigger.getBoundingClientRect();
+    var dialogStyle = window.getComputedStyle(resumeDialog);
+    var dialogWidth = parseFloat(dialogStyle.width);
+    var dialogHeight = parseFloat(dialogStyle.height);
+    var dialogLeft = (document.documentElement.clientWidth - dialogWidth) / 2;
+    var dialogTop = (window.innerHeight - dialogHeight) / 2;
+    resumeDialog.style.setProperty("--resume-scale-x", String(triggerRect.width / dialogWidth));
+    resumeDialog.style.setProperty("--resume-scale-y", String(triggerRect.height / dialogHeight));
+    resumeDialog.style.transformOrigin =
+      (triggerRect.left + triggerRect.width / 2 - dialogLeft) + "px " +
+      (triggerRect.top + triggerRect.height / 2 - dialogTop) + "px";
     if (!resumeFrame.hasAttribute("src")) resumeFrame.setAttribute("src", resumeFrame.getAttribute("data-src"));
     resumeDialog.showModal();
   });

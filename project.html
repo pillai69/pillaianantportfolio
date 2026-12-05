@@ -29,6 +29,7 @@
   color-scheme:dark;
 }
 @view-transition{navigation:auto}
+::view-transition-group(project-title){animation-duration:.5s;animation-timing-function:var(--ease)}
 ::view-transition-old(root){animation:page-transition-out .16s ease both}
 ::view-transition-new(root){animation:page-transition-in .2s cubic-bezier(.22,1,.36,1) both}
 @keyframes page-transition-out{to{opacity:0}}
@@ -36,17 +37,21 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--page-bg);scroll-behavior:smooth}
 body{min-height:100svh;overflow-x:hidden;background:var(--page-bg);color:var(--text);font:400 1rem/1.7 var(--font);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--page-bg)}
+body::before{content:"";position:fixed;inset:-12%;z-index:-1;background:radial-gradient(ellipse at 24% 32%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 40%),radial-gradient(ellipse at 78% 72%,color-mix(in srgb,var(--teal) 5%,transparent),transparent 36%),var(--page-bg)}
+@keyframes ambient-wash-drift{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(1.5%,1%,0) scale(1.035)}}
+@media(prefers-reduced-motion:no-preference){body::before{animation:ambient-wash-drift 34s var(--ease) infinite alternate}}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.skip-link{position:fixed;top:10px;left:var(--pad);z-index:100;padding:10px 14px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:var(--accent-ink);font-size:.85rem;font-weight:700;transform:translateY(calc(-100% - 14px));transition:transform .2s var(--ease)}
+.skip-link:focus{transform:translateY(0)}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1440px;margin:auto;padding:13px var(--pad);border-bottom:1px solid var(--line);background:var(--header-bg);backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%)}
 .brand{display:flex;align-items:center;gap:10px;font:500 .7rem var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .brand::before{content:"";width:8px;height:8px;border-radius:1px;background:var(--accent);transform:rotate(45deg)}
 .header-actions,.hero-actions{display:flex;align-items:center;gap:14px}
-.back-link{color:var(--muted);font-size:.82rem;font-weight:600;transition:color .2s}
+.back-link{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.82rem;font-weight:600;transition:color .2s}
 .back-link:hover{color:var(--accent)}
-.theme-toggle{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--nav-bg);color:var(--text)}
+.theme-toggle{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--nav-bg);color:var(--text)}
 .theme-toggle svg{width:17px;height:17px}
 .theme-toggle .icon-sun{display:none}
 :root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
@@ -55,14 +60,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 main{max-width:1080px;margin:auto;padding:clamp(38px,7vw,88px) var(--pad) 80px}
 .eyebrow{color:var(--teal);font:500 .7rem var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .project-hero{max-width:850px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+@keyframes project-arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.project-hero{animation:project-arrive .8s var(--ease) both}
+.project-hero h1{view-transition-name:project-title}
 h1{margin-top:14px;font:400 clamp(3.5rem,8vw,6.4rem)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.025em}
 .intro{max-width:760px;margin-top:22px;color:var(--muted);font-size:clamp(1rem,1.7vw,1.16rem);line-height:1.75}
 .hero-actions{flex-wrap:wrap;margin-top:28px}
 .button{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid var(--line);border-radius:6px;font-size:.82rem;font-weight:700;transition:transform .2s var(--ease),background .2s,border-color .2s}
 .button:hover{transform:translateY(-2px);border-color:var(--accent)}
+.button:active{transform:translateY(0) scale(.98);box-shadow:0 2px 9px color-mix(in srgb,var(--accent) 18%,transparent)}
 .button-primary{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
 .button-primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--text))}
 .section{padding:42px 0;border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+  .section.scroll-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .72s var(--ease)}
+  .section.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+  .section.scroll-reveal .feature,.section.scroll-reveal .screenshot{opacity:0;translate:0 12px;transition:opacity .55s var(--ease),translate .65s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),clip-path .85s var(--ease)}
+  .section.scroll-reveal .screenshot{clip-path:inset(0 100% 0 0)}
+  .section.scroll-reveal.is-visible .feature,.section.scroll-reveal.is-visible .screenshot{opacity:1;translate:0 0}
+  .section.scroll-reveal.is-visible .screenshot{clip-path:inset(0)}
+  .section.scroll-reveal.is-visible .feature:nth-child(2),.section.scroll-reveal.is-visible .screenshot:nth-child(2){transition-delay:.08s}
+  .section.scroll-reveal.is-visible .feature:nth-child(3),.section.scroll-reveal.is-visible .screenshot:nth-child(3){transition-delay:.16s}
+  .section.scroll-reveal.is-visible .feature:nth-child(4),.section.scroll-reveal.is-visible .screenshot:nth-child(4){transition-delay:.24s}
+}
 h2{font:400 clamp(2rem,4vw,3rem)/1.05 "Instrument Serif",Georgia,serif}
 .section-copy{max-width:740px;margin-top:16px;color:var(--muted);font-size:.94rem;line-height:1.75}
 .live-preview{margin-top:24px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
@@ -70,13 +90,33 @@ h2{font:400 clamp(2rem,4vw,3rem)/1.05 "Instrument Serif",Georgia,serif}
 .preview-fallback{margin-top:12px;color:var(--muted);font-size:.8rem}
 .preview-fallback a{color:var(--accent);font-weight:700}
 .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-.feature{padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.feature{padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--surface);transition:transform .26s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+@media(hover:hover){
+  .feature:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 36%,var(--line));box-shadow:0 12px 28px rgba(22,28,24,.08)}
+  .screenshot img{transition:transform .7s var(--ease)}
+  .screenshot:hover img{transform:scale(1.015)}
+}
 .feature h3{font-size:.96rem;font-weight:700}
 .feature p{margin-top:8px;color:var(--muted);font-size:.85rem;line-height:1.65}
 .screenshot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
 .screenshot{overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.screenshot-open{display:block;width:100%;padding:0;overflow:hidden;background:none;text-align:left;cursor:zoom-in}
+.screenshot-open:focus-visible{outline-offset:-4px}
 .screenshot img{display:block;width:100%;height:auto}
 .screenshot figcaption{padding:10px 12px;color:var(--muted);font-size:.77rem}
+.image-dialog{width:min(1200px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 32px);margin:auto;padding:0;overflow:visible;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.4);opacity:0;transform:scale(.96);transition:opacity .24s ease,transform .32s var(--ease),display .32s allow-discrete,overlay .32s allow-discrete}
+.image-dialog[open]{opacity:1;transform:scale(1)}
+.image-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(8px);opacity:0;transition:opacity .24s ease,display .32s allow-discrete,overlay .32s allow-discrete}
+.image-dialog[open]::backdrop{opacity:1}
+@starting-style{
+  .image-dialog[open]{opacity:0;transform:scale(.96)}
+  .image-dialog[open]::backdrop{opacity:0}
+}
+.image-dialog-frame{position:relative;max-height:inherit;padding:clamp(12px,2vw,24px)}
+.image-dialog-close{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--surface) 88%,transparent);font-size:1.2rem;line-height:1}
+.image-dialog-figure{display:grid;justify-items:center;gap:12px;max-height:inherit}
+.image-dialog img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - 100px);object-fit:contain;border-radius:6px}
+.image-dialog-caption{color:var(--muted);font-size:.8rem;text-align:center}
 .disclaimer{margin-top:22px;padding:15px 18px;border-left:2px solid var(--accent);background:var(--pill);color:var(--muted);font-size:.8rem}
 footer{max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px solid var(--line);color:var(--muted);font:400 .7rem var(--mono)}
 @media(max-width:600px){
@@ -85,17 +125,20 @@ footer{max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px 
   .back-link{font-size:.72rem}
   .feature-grid{grid-template-columns:1fr}
   .screenshot-grid{grid-template-columns:1fr}
-  .live-preview iframe{height:680px}
+  .live-preview iframe{height:clamp(400px,72svh,600px)}
   .project-hero{padding-bottom:36px}
   .section{padding:32px 0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  ::view-transition-group(project-title){animation:none!important}
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="top">
   <a class="brand" href="index.html#about" aria-label="Portfolio home">Data / Finance</a>
   <div class="header-actions">
@@ -107,7 +150,16 @@ footer{max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px 
     </button>
   </div>
 </header>
-<main>
+<dialog class="image-dialog" id="image-dialog" aria-label="Dashboard screenshot preview" aria-describedby="image-dialog-caption">
+  <div class="image-dialog-frame">
+    <button class="image-dialog-close" id="image-dialog-close" type="button" aria-label="Close screenshot preview">×</button>
+    <figure class="image-dialog-figure">
+      <img id="image-dialog-image" alt="">
+      <figcaption class="image-dialog-caption" id="image-dialog-caption"></figcaption>
+    </figure>
+  </div>
+</dialog>
+<main id="main-content" tabindex="-1">
   <section class="project-hero">
     <p class="eyebrow">Portfolio analytics / Streamlit</p>
     <h1>Nifty Portfolio Lab</h1>
@@ -140,19 +192,27 @@ footer{max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px 
     <p class="section-copy">A look at the portfolio setup, performance chart, and risk-analysis views.</p>
     <div class="screenshot-grid">
       <figure class="screenshot">
-        <img src="images/nifty-portfolio-lab/overview.png" alt="Nifty Portfolio Lab stock selection controls and portfolio overview metrics" loading="lazy" decoding="async">
+        <button class="screenshot-open" type="button" aria-label="View full-size image: Portfolio setup and overview" aria-haspopup="dialog">
+          <img src="images/nifty-portfolio-lab/overview.png" alt="Nifty Portfolio Lab stock selection controls and portfolio overview metrics" loading="lazy" decoding="async">
+        </button>
         <figcaption>Portfolio setup and overview</figcaption>
       </figure>
       <figure class="screenshot">
-        <img src="images/nifty-portfolio-lab/growth-chart.png" alt="Historical growth of ₹100 invested across selected Nifty 50 stocks" loading="lazy" decoding="async">
+        <button class="screenshot-open" type="button" aria-label="View full-size image: Historical growth comparison" aria-haspopup="dialog">
+          <img src="images/nifty-portfolio-lab/growth-chart.png" alt="Historical growth of ₹100 invested across selected Nifty 50 stocks" loading="lazy" decoding="async">
+        </button>
         <figcaption>Historical growth comparison</figcaption>
       </figure>
       <figure class="screenshot">
-        <img src="images/nifty-portfolio-lab/risk-analysis.png" alt="Risk and return metrics for selected Nifty 50 stocks" loading="lazy" decoding="async">
+        <button class="screenshot-open" type="button" aria-label="View full-size image: Risk and return analysis" aria-haspopup="dialog">
+          <img src="images/nifty-portfolio-lab/risk-analysis.png" alt="Risk and return metrics for selected Nifty 50 stocks" loading="lazy" decoding="async">
+        </button>
         <figcaption>Risk and return analysis</figcaption>
       </figure>
       <figure class="screenshot">
-        <img src="images/nifty-portfolio-lab/drawdown.png" alt="Historical drawdown chart for a selected Nifty 50 stock" loading="lazy" decoding="async">
+        <button class="screenshot-open" type="button" aria-label="View full-size image: Drawdown and correlation analysis" aria-haspopup="dialog">
+          <img src="images/nifty-portfolio-lab/drawdown.png" alt="Historical drawdown chart for a selected Nifty 50 stock" loading="lazy" decoding="async">
+        </button>
         <figcaption>Drawdown and correlation analysis</figcaption>
       </figure>
     </div>
@@ -187,6 +247,48 @@ footer{max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px 
 (function () {
   var root = document.documentElement;
   var toggle = document.getElementById("theme-toggle");
+  var motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window && !motionPreference.matches) {
+    var sections = Array.prototype.slice.call(document.querySelectorAll("main .section"));
+    var sectionObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -48px 0px" });
+    sections.forEach(function (section) {
+      section.classList.add("scroll-reveal");
+      sectionObserver.observe(section);
+    });
+  }
+  var imageDialog = document.getElementById("image-dialog");
+  var imageDialogImage = document.getElementById("image-dialog-image");
+  var imageDialogCaption = document.getElementById("image-dialog-caption");
+  var imageDialogClose = document.getElementById("image-dialog-close");
+  document.querySelectorAll(".screenshot-open").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var image = button.querySelector("img");
+      var caption = button.nextElementSibling;
+      imageDialogImage.src = image.currentSrc || image.src;
+      imageDialogImage.alt = image.alt;
+      imageDialogCaption.textContent = caption.textContent.trim();
+      imageDialog.showModal();
+      imageDialogClose.focus();
+    });
+  });
+  imageDialogClose.addEventListener("click", function () {
+    imageDialog.close();
+  });
+  imageDialog.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      imageDialog.close();
+    }
+  });
+  imageDialog.addEventListener("click", function (event) {
+    if (event.target === imageDialog) imageDialog.close();
+  });
   root.setAttribute("data-theme", localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark");
   function updateToggle() {
     var isDark = root.getAttribute("data-theme") === "dark";

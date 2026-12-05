@@ -15,6 +15,7 @@
   --mono:"IBM Plex Mono",monospace;
   --ease:cubic-bezier(.22,1,.36,1);
   --pad:clamp(20px,5vw,76px);
+  --section-space:clamp(48px,5vw,64px);
   --text:#202522; --muted:#6b726e; --line:rgba(32,42,36,.13);
   --glass:#fff; --pill:rgba(40,107,80,.1);
   --accent:#286b50; --accent-ink:#fff; --teal:#737b76;
@@ -191,7 +192,7 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.4rem,8.2vw,7.7
   .profile-chart-line{animation:chart-line-reveal 2.1s .25s var(--ease) both}
   .profile-chart-point{animation:chart-point-pulse 2.4s 2s ease-in-out infinite}
 }
-.section{display:grid;grid-template-columns:minmax(190px,.42fr) minmax(0,1fr);gap:clamp(34px,7vw,100px);padding:92px 0;border-top:1px solid var(--line)}
+.section{display:grid;grid-template-columns:minmax(190px,.42fr) minmax(0,1fr);gap:clamp(34px,7vw,100px);padding:var(--section-space) 0;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){
   .section.scroll-reveal>.section-heading,.section.scroll-reveal>.section-content{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .72s var(--ease)}
   .section.scroll-reveal>.section-content{transition-delay:.08s}
@@ -352,7 +353,7 @@ footer a{color:var(--teal);font-weight:500}
   .tabs::-webkit-scrollbar{display:none}
   .tab{padding:8px 10px;font-size:.72rem}
   .hero{grid-template-columns:minmax(0,1fr) minmax(310px,.82fr);gap:28px;padding:42px 0 60px}
-  .section{grid-template-columns:minmax(210px,.4fr) minmax(0,1fr);gap:28px;padding:64px 0}
+  .section{grid-template-columns:minmax(210px,.4fr) minmax(0,1fr);gap:28px;padding:var(--section-space) 0}
   .section#contact{grid-template-columns:minmax(0,1fr);gap:22px;padding:32px 26px}
   .section#contact h2{font-size:3rem}
 }
@@ -381,7 +382,7 @@ footer a{color:var(--teal);font-weight:500}
   .profile-panel{min-height:320px;padding:24px}
   .profile-panel::before{left:24px}
   .profile-fact{grid-template-columns:82px minmax(0,1fr);gap:12px;padding:15px 0}
-  .section{grid-template-columns:1fr;gap:24px;padding:62px 0}
+  .section{grid-template-columns:1fr;gap:24px;padding:var(--section-space) 0}
   .education-layout{grid-template-columns:1fr;gap:20px}
   .education-previous{padding:18px 0 0;border-top:1px solid var(--line);border-left:0}
   .education-outside{grid-column:auto}

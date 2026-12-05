@@ -197,18 +197,18 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.4rem,8.2vw,7.7
   .section.scroll-reveal>.section-heading,.section.scroll-reveal>.section-content{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .72s var(--ease)}
   .section.scroll-reveal>.section-content{transition-delay:.08s}
   .section.scroll-reveal.is-visible>.section-heading,.section.scroll-reveal.is-visible>.section-content{opacity:1;transform:translateY(0)}
-  .section.scroll-reveal .education-current,.section.scroll-reveal .education-previous,.section.scroll-reveal .education-outside,
+  .section.scroll-reveal .education-record,
   .section.scroll-reveal .row,.section.scroll-reveal .project-card,
   .section.scroll-reveal .contact-intro,.section.scroll-reveal .mail,.section.scroll-reveal .contact-tools,.section.scroll-reveal .links{
     opacity:0;translate:0 14px;transition:opacity .55s var(--ease),translate .65s var(--ease)
   }
-  .section.scroll-reveal.is-visible .education-current,.section.scroll-reveal.is-visible .education-previous,.section.scroll-reveal.is-visible .education-outside,
+  .section.scroll-reveal.is-visible .education-record,
   .section.scroll-reveal.is-visible .row,.section.scroll-reveal.is-visible .project-card,
   .section.scroll-reveal.is-visible .contact-intro,.section.scroll-reveal.is-visible .mail,.section.scroll-reveal.is-visible .contact-tools,.section.scroll-reveal.is-visible .links{
     opacity:1;translate:0 0
   }
-  .section.scroll-reveal.is-visible .education-previous,.section.scroll-reveal.is-visible .row:nth-child(2),.section.scroll-reveal.is-visible .mail{transition-delay:.08s}
-  .section.scroll-reveal.is-visible .education-outside,.section.scroll-reveal.is-visible .row:nth-child(3),.section.scroll-reveal.is-visible .contact-tools{transition-delay:.16s}
+  .section.scroll-reveal.is-visible .education-record:nth-child(2),.section.scroll-reveal.is-visible .row:nth-child(2),.section.scroll-reveal.is-visible .mail{transition-delay:.08s}
+  .section.scroll-reveal.is-visible .row:nth-child(3),.section.scroll-reveal.is-visible .contact-tools{transition-delay:.16s}
   .section.scroll-reveal.is-visible .links{transition-delay:.24s}
 }
 .section-heading{position:sticky;top:112px;align-self:start;display:grid;grid-template-columns:36px 1fr;gap:14px}
@@ -224,27 +224,26 @@ h2{font-family:"Instrument Serif",Georgia,serif;font-size:3.25rem;font-weight:40
 .row h3{font-size:1.08rem;font-weight:600}
 .row p{margin-top:6px;color:var(--muted);font-size:.92rem;max-width:44rem;line-height:1.6}
 .meta{flex-shrink:0;color:var(--teal);font: .72rem var(--mono);padding-top:4px}
-.education-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(190px,.75fr);gap:32px}
-.education-current{padding:22px 0 24px;border-top:2px solid var(--accent);border-bottom:1px solid var(--line)}
+.education-records{border-top:1px solid var(--line)}
+.education-record{display:grid;grid-template-columns:minmax(82px,.3fr) minmax(0,1fr);gap:clamp(14px,2.5vw,30px);padding:24px 0;border-bottom:1px solid var(--line)}
+.education-period{display:grid;align-content:start;gap:7px;padding-top:2px}
+.education-years{color:var(--accent);font:400 clamp(1.35rem,2.2vw,1.8rem)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.education-period-label{color:var(--muted);font:400 .6rem var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.education-record-copy{min-width:0}
 .education-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .education-kicker,.education-status{font:500 .68rem var(--mono);text-transform:uppercase}
 .education-kicker{color:var(--teal)}
 .education-status{color:var(--accent)}
-.education-current h3{margin-top:18px;font-size:1.45rem;font-weight:600;line-height:1.3}
-.education-current>p,.education-previous>p:not(.sub){margin-top:7px;color:var(--muted);font-size:.9rem}
-.coursework{margin-top:20px;border-top:1px solid var(--line)}
-.coursework summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;list-style:none;color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer}
+.education-record h3{margin-top:5px;font-size:1.12rem;font-weight:600;line-height:1.35}
+.education-record p{margin-top:6px;color:var(--muted);font-size:.88rem}
+.coursework{margin-top:16px;border-top:1px solid var(--line)}
+.coursework summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;list-style:none;color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer}
 .coursework summary::-webkit-details-marker{display:none}
 .coursework summary::after{content:"+";color:var(--accent);font-size:1.1rem;font-weight:400}
 .coursework[open] summary::after{content:"-"}
-.coursework p{padding:0 20px 12px 0;color:var(--muted);font-size:.86rem}
-.education-previous{align-self:start;padding:22px 0 20px 22px;border-left:1px solid var(--line)}
-.education-previous .sub,.education-outside .sub{margin:0 0 14px}
-.education-previous h3,.edu-activity h3{font-size:1rem;font-weight:600;line-height:1.4}
-.education-outside{grid-column:1/-1;padding-top:22px;border-top:1px solid var(--line)}
-.edu-activities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.edu-activity{padding-top:12px;border-top:1px solid var(--line)}
-.edu-activity p{margin-top:6px;color:var(--muted);font-size:.87rem;line-height:1.55}
+.coursework-count{margin-left:auto;color:var(--muted);font:400 .62rem var(--mono);text-transform:uppercase}
+.coursework-list{display:flex;flex-wrap:wrap;gap:7px;padding:0 0 14px;list-style:none}
+.coursework-list li{padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:.7rem}
 .section#experience .list{position:relative;display:block;padding-left:22px;border-top:1px solid var(--line)}
 .section#experience .list::before,.section#experience .list::after{content:"";position:absolute;top:16px;bottom:22px;left:3px;width:2px;border-radius:99px}
 .section#experience .list::before{background:var(--line)}
@@ -256,13 +255,20 @@ h2{font-family:"Instrument Serif",Georgia,serif;font-size:3.25rem;font-weight:40
 .section#experience .meta{padding:0;border-radius:0;background:none;color:var(--teal);font:500 .68rem var(--mono)}
 .sub{margin:42px 0 14px;color:var(--teal);font:500 .72rem var(--mono);text-transform:uppercase}
 .project-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:48rem}
-.project-card{--project-border-angle:0deg;position:relative;isolation:isolate;display:block;padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--surface);transition:transform .26s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
+.project-card{--project-border-angle:0deg;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(20px,3vw,34px);padding:clamp(18px,2.4vw,28px);border:1px solid var(--line);border-radius:10px;background:var(--surface);transition:transform .26s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease)}
 .project-card::before{content:"";position:absolute;inset:-1px;z-index:0;padding:1px;border-radius:inherit;background:conic-gradient(from var(--project-border-angle),transparent 0deg 252deg,color-mix(in srgb,var(--accent) 72%,transparent) 292deg,color-mix(in srgb,var(--teal) 74%,transparent) 318deg,transparent 350deg 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
 @property --project-border-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes project-border-orbit{to{--project-border-angle:360deg}}
 .project-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,28,24,.08);border-color:color-mix(in srgb,var(--accent) 36%,var(--line))}
 .project-card:hover::before,.project-card:focus-visible::before{opacity:.82}
 .project-card>*{position:relative;z-index:1}
+.project-card-copy{min-width:0}
+.project-card-visual{min-width:0}
+.project-card-preview{position:relative;min-width:0;aspect-ratio:1.92;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#050706;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.project-card-preview img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s var(--ease)}
+.project-card-preview img.is-active{opacity:1}
+.project-preview-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;color:var(--muted);font:500 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.project-preview-count{color:var(--teal)}
 @media(prefers-reduced-motion:no-preference){
   .project-card:hover::before,.project-card:focus-visible::before{animation:project-border-orbit 5s linear infinite}
 }
@@ -362,6 +368,9 @@ footer a{color:var(--teal);font-weight:500}
   .brand{grid-area:brand}.tabs{grid-area:tabs;justify-self:start;width:100%}
   .header-tools{grid-area:theme;grid-column:auto;grid-row:auto}
   .tab{flex:0 0 auto;padding:8px 6px;font-size:clamp(.65rem,2.2vw,.72rem)}
+  .project-card{grid-template-columns:1fr;gap:20px}
+  .project-card-visual{grid-column:1;grid-row:1}
+  .project-card-copy{grid-column:1;grid-row:2}
 }
 @media (max-width:600px){
   :root{--pad:22px}
@@ -383,10 +392,7 @@ footer a{color:var(--teal);font-weight:500}
   .profile-panel::before{left:24px}
   .profile-fact{grid-template-columns:82px minmax(0,1fr);gap:12px;padding:15px 0}
   .section{grid-template-columns:1fr;gap:24px;padding:var(--section-space) 0}
-  .education-layout{grid-template-columns:1fr;gap:20px}
-  .education-previous{padding:18px 0 0;border-top:1px solid var(--line);border-left:0}
-  .education-outside{grid-column:auto}
-  .edu-activities{grid-template-columns:1fr;gap:16px}
+  .education-record{grid-template-columns:minmax(78px,.32fr) minmax(0,1fr);gap:14px}
   .section-heading{position:static;grid-template-columns:30px 1fr}
   .section-heading h2{font-size:2.8rem}
   .section-label{margin-bottom:6px}
@@ -521,28 +527,33 @@ footer a{color:var(--teal);font-weight:500}
 
   <!-- EDUCATION -->
   <section class="section" id="education">
-    <header class="section-heading"><span class="section-number">01</span><div><p class="section-label">Education</p><h2>Learning &amp; formation</h2></div></header>
-    <div class="section-content education-layout">
-      <article class="education-current">
-        <div class="education-topline"><span class="education-kicker">Current programme</span><span class="education-status">In progress</span></div>
-        <h3>B.Sc. Economics with Data Science</h3>
-        <p>CHRIST (Deemed to be University), Bengaluru</p>
-        <details class="coursework">
-          <summary>Coursework</summary>
-          <p>Statistics, mathematical economics, macroeconomics and data visualisation.</p>
-        </details>
-      </article>
-      <aside class="education-previous">
-        <p class="sub">Previous education</p>
-        <h3>High School Diploma, Science (PCM)</h3>
-        <p>Loyola. Physics, chemistry and mathematics.</p>
-      </aside>
-      <div class="education-outside">
-        <p class="sub">Beyond the classroom</p>
-        <div class="edu-activities">
-          <article class="edu-activity"><h3>Internship Representative, class</h3><p>The link between my class and the internship and placement cell.</p></article>
-          <article class="edu-activity"><h3>NCC cadet</h3><p>Discipline, leadership and teamwork training.</p></article>
-        </div>
+    <header class="section-heading"><span class="section-number">01</span><div><p class="section-label">Education</p><h2>Academic history</h2></div></header>
+    <div class="section-content">
+      <div class="education-records">
+        <article class="education-record">
+          <div class="education-period"><span class="education-years">2026–2029</span><span class="education-period-label">Expected</span></div>
+          <div class="education-record-copy">
+            <div class="education-topline"><span class="education-kicker">Current programme</span><span class="education-status">In progress</span></div>
+            <h3>B.Sc. Economics with Data Science</h3>
+            <p>CHRIST (Deemed to be University), Bengaluru</p>
+            <details class="coursework">
+              <summary>Relevant coursework <span class="coursework-count">4 modules</span></summary>
+              <ul class="coursework-list">
+                <li>Statistics</li>
+                <li>Mathematical Economics</li>
+                <li>Macroeconomics</li>
+                <li>Data Visualisation</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="education-record">
+          <div class="education-period"><span class="education-years">2025</span><span class="education-period-label">Graduated</span></div>
+          <div class="education-record-copy">
+            <h3>High School Diploma</h3>
+          <p>Loyola School, Trivandrum</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -565,15 +576,26 @@ footer a{color:var(--teal);font-weight:500}
     <div class="section-content">
       <div class="project-grid">
         <a class="project-card" href="project.html" aria-label="View Nifty Portfolio Lab project details">
-          <div class="project-metric">Live Dashboard</div>
-          <h3>Nifty Portfolio Lab</h3>
-          <p>Analyze Nifty 50 stocks, explore portfolio risk, optimize stock weights, and test strategies with backtests and stress scenarios.</p>
-          <div class="project-tags">
-            <span class="project-tag">Streamlit</span>
-            <span class="project-tag">Portfolio Optimization</span>
-            <span class="project-tag">Backtesting</span>
+          <div class="project-card-copy">
+            <div class="project-metric">Live Dashboard</div>
+            <h3>Nifty Portfolio Lab</h3>
+            <p>Analyze Nifty 50 stocks, explore portfolio risk, optimize stock weights, and test strategies with backtests and stress scenarios.</p>
+            <div class="project-tags">
+              <span class="project-tag">Streamlit</span>
+              <span class="project-tag">Portfolio Optimization</span>
+              <span class="project-tag">Backtesting</span>
+            </div>
+            <span class="project-open">View project details <span aria-hidden="true">→</span></span>
           </div>
-          <span class="project-open">View project details <span aria-hidden="true">→</span></span>
+          <div class="project-card-visual" aria-hidden="true">
+            <div class="project-card-preview">
+              <img class="project-card-slide is-active" src="images/nifty-portfolio-lab/preview-1.png" alt="" loading="lazy" decoding="async">
+              <img class="project-card-slide" data-src="images/nifty-portfolio-lab/preview-2.png" alt="" loading="lazy" decoding="async">
+              <img class="project-card-slide" data-src="images/nifty-portfolio-lab/preview-3.png" alt="" loading="lazy" decoding="async">
+              <img class="project-card-slide" data-src="images/nifty-portfolio-lab/preview-4.png" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="project-preview-meta"><span>Dashboard preview</span><span class="project-preview-count" id="project-preview-count">01 / 04</span></div>
+          </div>
         </a>
       </div>
     </div>
@@ -678,6 +700,64 @@ footer a{color:var(--teal);font-weight:500}
     if (event.target === resumeDialog) resumeDialog.close();
   });
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  var projectCard = document.querySelector(".project-card");
+  var projectSlides = Array.prototype.slice.call(document.querySelectorAll(".project-card-slide"));
+  var projectPreviewCount = document.getElementById("project-preview-count");
+  var projectSlideMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var activeProjectSlide = 0;
+  var projectSlideTimer = 0;
+  var projectIsVisible = false;
+  function showNextProjectSlide() {
+      projectSlides[activeProjectSlide].classList.remove("is-active");
+      activeProjectSlide = (activeProjectSlide + 1) % projectSlides.length;
+      projectSlides[activeProjectSlide].classList.add("is-active");
+      projectPreviewCount.textContent =
+        String(activeProjectSlide + 1).padStart(2, "0") + " / " +
+        String(projectSlides.length).padStart(2, "0");
+  }
+  function stopProjectSlideshow() {
+    window.clearInterval(projectSlideTimer);
+    projectSlideTimer = 0;
+  }
+  function startProjectSlideshow() {
+    if (projectSlides.length < 2 || !projectIsVisible || projectSlideMotion.matches || document.hidden ||
+        projectCard.matches(":hover") || projectCard.contains(document.activeElement) || projectSlideTimer) return;
+    projectSlides.forEach(function (slide) {
+      if (!slide.hasAttribute("src")) {
+        slide.setAttribute("src", slide.getAttribute("data-src"));
+        slide.removeAttribute("data-src");
+      }
+    });
+    projectSlideTimer = window.setInterval(showNextProjectSlide, 1800);
+  }
+  if ("IntersectionObserver" in window) {
+    var projectVisibilityObserver = new IntersectionObserver(function (entries) {
+      projectIsVisible = entries[0].isIntersecting;
+      if (projectIsVisible) startProjectSlideshow();
+      else stopProjectSlideshow();
+    });
+    projectVisibilityObserver.observe(projectCard);
+  } else {
+    projectIsVisible = true;
+  }
+  projectCard.addEventListener("pointerenter", stopProjectSlideshow);
+  projectCard.addEventListener("pointerleave", startProjectSlideshow);
+  projectCard.addEventListener("focusin", stopProjectSlideshow);
+  projectCard.addEventListener("focusout", function (event) {
+    if (!projectCard.contains(event.relatedTarget)) startProjectSlideshow();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopProjectSlideshow();
+    else startProjectSlideshow();
+  });
+  function updateProjectSlideshowMotion() {
+    if (projectSlideMotion.matches) stopProjectSlideshow();
+    else startProjectSlideshow();
+  }
+  if (projectSlideMotion.addEventListener) projectSlideMotion.addEventListener("change", updateProjectSlideshowMotion);
+  else projectSlideMotion.addListener(updateProjectSlideshowMotion);
+  startProjectSlideshow();
 
   var themeToggle = document.getElementById("theme-toggle");
   var savedTheme = localStorage.getItem("portfolio-theme");
@@ -872,13 +952,20 @@ footer a{color:var(--teal);font-weight:500}
       profilePanel.style.setProperty("--spot-x", "92%");
       profilePanel.style.setProperty("--spot-y", "8%");
     });
-    window.addEventListener("pointermove", function (event) {
-      var contactSection = document.getElementById("contact");
-      var contactBounds = contactSection.getBoundingClientRect();
-      if (event.clientX >= contactBounds.left && event.clientX <= contactBounds.right && event.clientY >= contactBounds.top && event.clientY <= contactBounds.bottom) {
-        contactSection.style.setProperty("--contact-x", ((event.clientX - contactBounds.left) / contactBounds.width * 100) + "%");
-        contactSection.style.setProperty("--contact-y", ((event.clientY - contactBounds.top) / contactBounds.height * 100) + "%");
-      }
+    var contactSection = document.getElementById("contact");
+    var contactPointerFrame = 0;
+    var contactPointerX = 0;
+    var contactPointerY = 0;
+    contactSection.addEventListener("pointermove", function (event) {
+      contactPointerX = event.clientX;
+      contactPointerY = event.clientY;
+      if (contactPointerFrame) return;
+      contactPointerFrame = window.requestAnimationFrame(function () {
+        var contactBounds = contactSection.getBoundingClientRect();
+        contactSection.style.setProperty("--contact-x", ((contactPointerX - contactBounds.left) / contactBounds.width * 100) + "%");
+        contactSection.style.setProperty("--contact-y", ((contactPointerY - contactBounds.top) / contactBounds.height * 100) + "%");
+        contactPointerFrame = 0;
+      });
     });
   }
 
@@ -928,17 +1015,24 @@ footer a{color:var(--teal);font-weight:500}
     backTop.classList.toggle("visible", window.scrollY > 420);
   }
 
+  var scrollUpdateFrame = null;
+  function scheduleScrollUIUpdate() {
+    if (scrollUpdateFrame !== null) return;
+    scrollUpdateFrame = window.requestAnimationFrame(function () {
+      scrollUpdateFrame = null;
+      setActiveSection();
+      updateScrollUI();
+    });
+  }
   window.addEventListener("scroll", function () {
-    setActiveSection();
-    updateScrollUI();
+    scheduleScrollUIUpdate();
   }, { passive: true });
   window.addEventListener("resize", function () {
-    setActiveSection();
-    updateScrollUI();
+    scheduleScrollUIUpdate();
   });
   if (scrollMotionPreference.addEventListener) scrollMotionPreference.addEventListener("change", updateScrollUI);
   else scrollMotionPreference.addListener(updateScrollUI);
-  window.addEventListener("hashchange", setActiveSection);
+  window.addEventListener("hashchange", scheduleScrollUIUpdate);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveSlider);
   setActiveSection();
   updateScrollUI();

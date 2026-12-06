@@ -192,6 +192,64 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(5.4rem,8.2vw,7.7
   .profile-chart-line{animation:chart-line-reveal 2.1s .25s var(--ease) both}
   .profile-chart-point{animation:chart-point-pulse 2.4s 2s ease-in-out infinite}
 }
+.pathfinder{position:relative;scroll-margin-top:150px;margin:0 0 24px;padding:clamp(24px,4vw,42px);overflow:hidden;border:1px solid var(--line);border-radius:14px;background:linear-gradient(125deg,color-mix(in srgb,var(--surface) 72%,transparent),color-mix(in srgb,var(--accent) 7%,var(--page-bg)));box-shadow:0 18px 54px rgba(32,42,36,.045)}
+.pathfinder::before{content:"";position:absolute;top:0;left:clamp(24px,4vw,42px);width:46px;height:2px;background:var(--accent);opacity:.85}
+.pathfinder-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.pathfinder-heading h2{margin-top:7px;font-size:clamp(2rem,4vw,3rem)}
+.pathfinder-intro{max-width:34rem;margin-top:9px;color:var(--muted);font-size:.88rem;line-height:1.6}
+.pathfinder-note{flex:none;padding:8px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:500 .62rem var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.path-card{position:relative;isolation:isolate;display:flex;min-width:0;min-height:190px;flex-direction:column;align-items:flex-start;padding:18px;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--surface) 72%,transparent);transition:transform .35s var(--ease),border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+.path-card::before{content:"";position:absolute;right:-28px;bottom:-48px;z-index:0;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%);opacity:0;transform:scale(.7);transition:opacity .4s var(--ease),transform .55s var(--ease);pointer-events:none}
+.path-card::after{content:attr(data-number);position:absolute;right:13px;bottom:13px;z-index:0;color:color-mix(in srgb,var(--accent) 8%,transparent);font:italic 5.8rem/.8 "Instrument Serif",Georgia,serif;letter-spacing:-.08em;transition:color .35s var(--ease),transform .55s var(--ease);pointer-events:none}
+.path-card>*{position:relative;z-index:1}
+.path-card:hover,.path-card[aria-pressed="true"]{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 62%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface));box-shadow:0 14px 32px color-mix(in srgb,var(--accent) 10%,transparent)}
+.path-card:hover::before,.path-card[aria-pressed="true"]::before{opacity:1;transform:scale(1)}
+.path-card:hover::after,.path-card[aria-pressed="true"]::after{color:color-mix(in srgb,var(--accent) 15%,transparent);transform:translate(-4px,-3px)}
+.path-card:focus-visible{outline-offset:3px}
+.path-card-copy{display:block}
+.path-card-topline{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;color:var(--teal);font:500 .6rem var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.path-card-number{color:var(--accent)}
+.path-card-title{display:block;margin-top:22px;font:400 1.55rem/1.05 "Instrument Serif",Georgia,serif}
+.path-card-description{display:block;max-width:25rem;margin-top:8px;color:var(--muted);font-size:.77rem;line-height:1.55}
+.path-card-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;color:var(--accent);font-size:.72rem;font-weight:700}
+.path-card-link span{transition:transform .25s var(--ease)}
+.path-card:hover .path-card-link span,.path-card[aria-pressed="true"] .path-card-link span{transform:translateX(4px)}
+@keyframes path-card-strike{
+  0%{opacity:0;visibility:visible;transform:translateY(28px) scale(.96)}
+  62%{opacity:1;transform:translateY(-4px) scale(1.015)}
+  82%{transform:translateY(1px) scale(.997)}
+  100%{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pathfinder.pathfinder-reveal:not(.is-visible) .path-card{opacity:0;visibility:hidden;transform:translateY(28px) scale(.96)}
+  .pathfinder.pathfinder-reveal.is-visible .path-card{animation:path-card-strike .55s var(--ease) backwards}
+  .pathfinder.pathfinder-reveal.is-visible .path-card:nth-child(2){animation-delay:.07s}
+  .pathfinder.pathfinder-reveal.is-visible .path-card:nth-child(3){animation-delay:.14s}
+}
+.path-journey{position:fixed;left:50%;bottom:22px;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;width:min(620px,calc(100vw - 36px));padding:14px 16px 13px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--page-bg) 88%,transparent);box-shadow:0 18px 54px rgba(0,0,0,.24);backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);opacity:0;transform:translate(-50%,18px) scale(.98);transition:opacity .22s var(--ease),transform .32s var(--ease)}
+.path-journey[hidden]{display:none}
+.path-journey.is-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+@keyframes path-journey-macos-close{
+  0%{opacity:1;transform:translate(-50%,0) scale(1)}
+  58%{opacity:.82;transform:translate(-50%,16px) scale(.76,.72)}
+  100%{opacity:0;transform:translate(-50%,46px) scale(.28,.08)}
+}
+.path-journey.is-closing{transform-origin:50% 100%;animation:path-journey-macos-close .4s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none}
+.path-journey-copy{min-width:0}
+.path-journey-label{overflow:hidden;color:var(--accent);font:500 .59rem var(--mono);letter-spacing:.08em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.path-journey-stop{margin-top:2px;overflow:hidden;color:var(--text);font-size:.84rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.path-journey-track{height:2px;margin-top:9px;overflow:hidden;border-radius:99px;background:var(--line)}
+.path-journey-track span{display:block;width:var(--path-progress,0%);height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--teal),var(--accent));transition:width .45s var(--ease)}
+.path-journey-actions{display:flex;align-items:center;gap:8px}
+.path-journey-step{min-width:42px;color:var(--muted);font:500 .62rem var(--mono);text-align:center}
+.path-journey-button{display:inline-flex;min-height:36px;align-items:center;justify-content:center;gap:7px;padding:0 11px;border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:.7rem;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.path-journey-button:hover:not(:disabled){transform:translateY(-1px);border-color:var(--accent);background:var(--pill)}
+.path-journey-button:disabled{opacity:.42;cursor:not-allowed}
+.path-journey-button svg{width:14px;height:14px}
+.path-journey-close{display:grid;width:34px;height:34px;flex:none;place-items:center;border-radius:50%;color:var(--muted);font-size:1.1rem;transition:background .2s,color .2s}
+.path-journey-close:hover{background:var(--pill);color:var(--text)}
+body.path-active .back-top{bottom:110px}
 .section{display:grid;grid-template-columns:minmax(190px,.42fr) minmax(0,1fr);gap:clamp(34px,7vw,100px);padding:var(--section-space) 0;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){
   .section.scroll-reveal>.section-heading,.section.scroll-reveal>.section-content{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .72s var(--ease)}
@@ -394,6 +452,10 @@ footer a{color:var(--teal);font-weight:500}
   .section{grid-template-columns:1fr;gap:24px;padding:var(--section-space) 0}
   .education-record{grid-template-columns:minmax(78px,.32fr) minmax(0,1fr);gap:14px}
   .section-heading{position:static;grid-template-columns:30px 1fr}
+  .pathfinder-heading{align-items:flex-start;flex-direction:column;gap:14px}
+  .pathfinder-note{align-self:flex-start}
+  .path-grid{gap:9px}
+  .path-card{padding:15px}
   .section-heading h2{font-size:2.8rem}
   .section-label{margin-bottom:6px}
   h2{font-size:2.8rem}
@@ -418,6 +480,16 @@ footer a{color:var(--teal);font-weight:500}
   html{scroll-behavior:auto}
 }
 @media print{
+  .pathfinder{padding:24px 18px}
+  .pathfinder::before{left:18px}
+  .pathfinder-heading h2{font-size:2.45rem}
+  .path-grid{grid-template-columns:1fr}
+  .path-card{min-height:0;padding:16px}
+  .path-card-title{margin-top:14px}
+  .path-card-link{padding-top:12px}
+  .path-journey{bottom:12px;grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  .path-journey-actions{justify-content:space-between}
+  body.path-active .back-top{bottom:132px}
   html,body{background:#fff!important;color:#111!important}
   .bg,.scroll-progress,.top,.back-top{display:none!important}
   main{max-width:none;padding:0}
@@ -562,6 +634,43 @@ footer a{color:var(--teal);font-weight:500}
     <header class="section-heading"><span class="section-number">02</span><div><p class="section-label">Experience</p><h2>Work in practice</h2></div></header>
     <div class="section-content">
       <ul class="list">
+  <section class="pathfinder" aria-labelledby="pathfinder-title">
+    <div class="pathfinder-heading">
+      <div>
+        <p class="section-label">A quicker way in / Pick a route</p>
+        <h2 id="pathfinder-title">What brings you here?</h2>
+        <p class="pathfinder-intro">Choose what you’re looking for. I’ll take you through the most relevant parts of my portfolio.</p>
+      </div>
+      <span class="pathfinder-note">Three paths · Your pace</span>
+    </div>
+    <div class="path-grid" role="group" aria-label="Choose a portfolio path">
+      <button class="path-card" type="button" data-path="recruiter" data-number="01" aria-label="For recruiters: explore experience, projects, and contact" aria-pressed="false">
+        <span class="path-card-topline"><span class="path-card-number">01</span><span>For recruiters</span></span>
+        <span class="path-card-copy">
+          <span class="path-card-title">Looking for potential?</span>
+          <span class="path-card-description">See the work I’ve done, how I think, and where I’m headed.</span>
+        </span>
+        <span class="path-card-link">Take the short route <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="path-card" type="button" data-path="collaborator" data-number="02" aria-label="For collaborators: explore projects and get in touch" aria-pressed="false">
+        <span class="path-card-topline"><span class="path-card-number">02</span><span>For collaborators</span></span>
+        <span class="path-card-copy">
+          <span class="path-card-title">Want to build something?</span>
+          <span class="path-card-description">Jump into my projects, then reach out if something clicks.</span>
+        </span>
+        <span class="path-card-link">See what I’m building <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="path-card" type="button" data-path="curious" data-number="03" aria-label="For curious visitors: explore education, experience, and projects" aria-pressed="false">
+        <span class="path-card-topline"><span class="path-card-number">03</span><span>For the curious</span></span>
+        <span class="path-card-copy">
+          <span class="path-card-title">Just having a look?</span>
+          <span class="path-card-description">Take the scenic route through what I’m learning and making.</span>
+        </span>
+        <span class="path-card-link">Wander through <span aria-hidden="true">→</span></span>
+      </button>
+    </div>
+  </section>
+
         <li class="row"><div><h3>Business development intern, The LIT School</h3><p>Converted more than 100 leads in Bengaluru in about a month, alongside college coursework.</p></div><span class="meta">2026</span></li>
         <li class="row"><div><h3>Sales, Snackerly</h3><p>Won more than 200 conversions in Bengaluru with an offline approach that included flea markets.</p></div><span class="meta">2026</span></li>
         <li class="row"><div><h3>Social media marketing, customer support and teaching</h3><p>Earlier roles in social media marketing, customer support.</p></div><span class="meta">Earlier</span></li>
@@ -727,6 +836,24 @@ footer a{color:var(--teal);font-weight:500}
         slide.setAttribute("src", slide.getAttribute("data-src"));
         slide.removeAttribute("data-src");
       }
+<aside class="path-journey" id="path-journey" aria-label="Guided portfolio route" hidden>
+  <div class="path-journey-copy">
+    <p class="path-journey-label" id="path-journey-label"></p>
+    <p class="path-journey-stop" id="path-journey-stop" aria-live="polite"></p>
+    <div class="path-journey-track" aria-hidden="true"><span id="path-journey-progress"></span></div>
+  </div>
+  <div class="path-journey-actions">
+    <span class="path-journey-step" id="path-journey-step"></span>
+    <button class="path-journey-button" id="path-journey-prev" type="button" aria-label="Previous stop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+    </button>
+    <button class="path-journey-button" id="path-journey-next" type="button">Next stop
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+    </button>
+    <button class="path-journey-close" id="path-journey-close" type="button" aria-label="End guided route" title="End guided route">×</button>
+  </div>
+</aside>
+
     });
     projectSlideTimer = window.setInterval(showNextProjectSlide, 1800);
   }
@@ -734,18 +861,33 @@ footer a{color:var(--teal);font-weight:500}
     var projectVisibilityObserver = new IntersectionObserver(function (entries) {
       projectIsVisible = entries[0].isIntersecting;
       if (projectIsVisible) startProjectSlideshow();
+  var pathfinder = document.querySelector(".pathfinder");
       else stopProjectSlideshow();
     });
+  var lastPageScrollY = window.scrollY;
+  var lastPageScrollDirection = 0;
+  var pathfinderPreviousTop = null;
     projectVisibilityObserver.observe(projectCard);
   } else {
     projectIsVisible = true;
   }
   projectCard.addEventListener("pointerenter", stopProjectSlideshow);
+        if (entry.target === pathfinder) {
+          var enteredFromAbove = pathfinderPreviousTop !== null && entry.boundingClientRect.top < pathfinderPreviousTop;
+          pathfinderPreviousTop = entry.boundingClientRect.top;
+          if (!entry.isIntersecting) return;
+          if (enteredFromAbove || lastPageScrollDirection > 0) entry.target.classList.add("is-visible");
+          else entry.target.classList.remove("pathfinder-reveal");
+          observer.unobserve(entry.target);
+          return;
+        }
   projectCard.addEventListener("pointerleave", startProjectSlideshow);
   projectCard.addEventListener("focusin", stopProjectSlideshow);
   projectCard.addEventListener("focusout", function (event) {
     if (!projectCard.contains(event.relatedTarget)) startProjectSlideshow();
   });
+    pathfinder.classList.add("pathfinder-reveal");
+    sectionObserver.observe(pathfinder);
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stopProjectSlideshow();
     else startProjectSlideshow();
@@ -775,6 +917,147 @@ footer a{color:var(--teal);font-weight:500}
     var isDark = document.documentElement.getAttribute("data-theme") !== "dark";
     var nextTheme = isDark ? "dark" : "light";
     function applyTheme() {
+  var pathDefinitions = {
+    recruiter: {
+      label: "Recruiter route",
+      steps: [
+        { id: "experience", title: "Experience" },
+        { id: "projects", title: "Selected work" },
+        { id: "contact", title: "Let’s connect" }
+      ]
+    },
+    collaborator: {
+      label: "Collaborator route",
+      steps: [
+        { id: "projects", title: "Projects" },
+        { id: "contact", title: "Start a conversation" }
+      ]
+    },
+    curious: {
+      label: "Curious route",
+      steps: [
+        { id: "education", title: "What I’m learning" },
+        { id: "experience", title: "Where I’ve worked" },
+        { id: "projects", title: "What I’ve made" }
+      ]
+    }
+  };
+  var pathCards = Array.prototype.slice.call(document.querySelectorAll(".path-card"));
+  var pathJourney = document.getElementById("path-journey");
+  var pathJourneyLabel = document.getElementById("path-journey-label");
+  var pathJourneyStop = document.getElementById("path-journey-stop");
+  var pathJourneyStep = document.getElementById("path-journey-step");
+  var pathJourneyProgress = document.getElementById("path-journey-progress");
+  var pathJourneyPrevious = document.getElementById("path-journey-prev");
+  var pathJourneyNext = document.getElementById("path-journey-next");
+  var activePath = null;
+  var activePathCard = null;
+  var activePathStep = 0;
+  var pathJourneyCloseTimer = 0;
+  var pathProgrammaticScroll = false;
+  var pathProgrammaticScrollTimer = 0;
+  var previousPathScrollY = window.scrollY;
+  function updatePathJourney() {
+    if (!activePath) return;
+    var step = activePath.steps[activePathStep];
+    var progress = ((activePathStep + 1) / activePath.steps.length) * 100;
+    pathJourneyLabel.textContent = activePath.label;
+    pathJourneyStop.textContent = step.title;
+    pathJourneyStep.textContent =
+      String(activePathStep + 1).padStart(2, "0") + " / " +
+      String(activePath.steps.length).padStart(2, "0");
+    pathJourneyProgress.style.setProperty("--path-progress", progress + "%");
+    pathJourneyPrevious.disabled = activePathStep === 0;
+    pathJourneyNext.disabled = activePathStep === activePath.steps.length - 1;
+    pathJourneyNext.setAttribute("aria-label", activePathStep === activePath.steps.length - 1 ? "Last stop" : "Go to next stop");
+  }
+  function goToPathStep(index, scrollToStep) {
+    if (!activePath) return;
+    activePathStep = Math.max(0, Math.min(index, activePath.steps.length - 1));
+    updatePathJourney();
+    if (scrollToStep) {
+      var target = document.getElementById(activePath.steps[activePathStep].id);
+      if (target) {
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.clearTimeout(pathProgrammaticScrollTimer);
+        pathProgrammaticScroll = !reducedMotion;
+        target.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "start"
+        });
+        if (!reducedMotion) {
+          pathProgrammaticScrollTimer = window.setTimeout(function () {
+            pathProgrammaticScroll = false;
+            syncPathJourneyWithScroll();
+          }, 950);
+        }
+      }
+    }
+  }
+  function syncPathJourneyWithScroll() {
+    if (!activePath) return;
+    var currentScrollY = window.scrollY;
+    var scrollingUp = currentScrollY < previousPathScrollY;
+    previousPathScrollY = currentScrollY;
+    if (pathProgrammaticScroll) return;
+    if (scrollingUp) {
+      endPathJourney(false);
+      return;
+    }
+    var marker = window.innerHeight * .38;
+    var visibleStep = -1;
+    activePath.steps.forEach(function (step, index) {
+      var section = document.getElementById(step.id);
+      if (section && section.getBoundingClientRect().top <= marker) visibleStep = index;
+    });
+    if (visibleStep === activePath.steps.length - 1) {
+      activePathStep = visibleStep;
+      updatePathJourney();
+      return;
+    }
+    if (visibleStep >= 0 && visibleStep !== activePathStep) {
+      activePathStep = visibleStep;
+      updatePathJourney();
+    }
+  }
+  function endPathJourney(returnFocus) {
+    window.clearTimeout(pathJourneyCloseTimer);
+    window.clearTimeout(pathProgrammaticScrollTimer);
+    pathProgrammaticScroll = false;
+    pathJourney.classList.remove("is-visible");
+    pathJourney.classList.add("is-closing");
+    document.body.classList.remove("path-active");
+    pathCards.forEach(function (card) { card.setAttribute("aria-pressed", "false"); });
+    activePath = null;
+    if (returnFocus && activePathCard) activePathCard.focus({ preventScroll: true });
+    activePathCard = null;
+    var closeDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 430;
+    pathJourneyCloseTimer = window.setTimeout(function () { pathJourney.hidden = true; }, closeDelay);
+  }
+  pathCards.forEach(function (card) {
+    card.addEventListener("click", function (event) {
+      var selectedPath = pathDefinitions[card.getAttribute("data-path")];
+      if (!selectedPath) return;
+      window.clearTimeout(pathJourneyCloseTimer);
+      activePath = selectedPath;
+      activePathCard = card;
+      activePathStep = 0;
+      previousPathScrollY = window.scrollY;
+      pathCards.forEach(function (pathCard) {
+        pathCard.setAttribute("aria-pressed", String(pathCard === card));
+      });
+      document.body.classList.add("path-active");
+      pathJourney.classList.remove("is-closing");
+      pathJourney.hidden = false;
+      window.requestAnimationFrame(function () { pathJourney.classList.add("is-visible"); });
+      goToPathStep(0, true);
+      if (event.detail === 0) pathJourneyNext.focus({ preventScroll: true });
+    });
+  });
+  pathJourneyPrevious.addEventListener("click", function () { goToPathStep(activePathStep - 1, true); });
+  pathJourneyNext.addEventListener("click", function () { goToPathStep(activePathStep + 1, true); });
+  document.getElementById("path-journey-close").addEventListener("click", function () { endPathJourney(true); });
+
       document.documentElement.setAttribute("data-theme", nextTheme);
       localStorage.setItem("portfolio-theme", nextTheme);
       updateThemeToggle();
@@ -1096,9 +1379,15 @@ footer a{color:var(--teal);font-weight:500}
     try {
       var response = await fetch(contactForm.action, {
         method: "POST",
+      syncPathJourneyWithScroll();
         body: new FormData(contactForm),
         headers: { Accept: "application/json" }
       });
+    var currentScrollY = window.scrollY;
+    if (currentScrollY !== lastPageScrollY) {
+      lastPageScrollDirection = currentScrollY > lastPageScrollY ? 1 : -1;
+      lastPageScrollY = currentScrollY;
+    }
       if (!response.ok) {
         contactFormStatus.dataset.state = "error";
         contactFormStatus.textContent = "Your message couldn’t be sent. Please try again or email me directly.";

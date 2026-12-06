@@ -119,7 +119,9 @@ h2{font:400 clamp(2rem,4vw,3rem)/1.05 "Instrument Serif",Georgia,serif}
 .image-dialog img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - 100px);object-fit:contain;border-radius:6px}
 .image-dialog-caption{color:var(--muted);font-size:.8rem;text-align:center}
 .disclaimer{margin-top:22px;padding:15px 18px;border-left:2px solid var(--accent);background:var(--pill);color:var(--muted);font-size:.8rem}
-footer{max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px solid var(--line);color:var(--muted);font:400 .7rem var(--mono)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px solid var(--line);color:var(--muted);font:400 .7rem var(--mono)}
+.footer-home{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--muted);font:500 .68rem var(--mono);transition:color .2s}
+.footer-home:hover{color:var(--accent)}
 @media(max-width:600px){
   :root{--pad:22px}
   .top{padding-top:11px;padding-bottom:11px}
@@ -243,7 +245,7 @@ footer{max-width:1440px;margin:auto;padding:18px var(--pad) 28px;border-top:1px 
     <p class="disclaimer">Historical results do not predict future performance. This is an educational project, not investment advice. The dashboard identifies Yahoo Finance as its source for daily closing-price data.</p>
   </section>
 </main>
-<footer>© <span id="year"></span> Anant Pillai</footer>
+<footer><a class="footer-home" href="index.html#about">← Back to main page</a><span>© <span id="year"></span> Anant Pillai</span></footer>
 <script>
 (function () {
   var root = document.documentElement;

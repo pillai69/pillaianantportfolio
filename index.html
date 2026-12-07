@@ -384,6 +384,41 @@ h2{font-family:"Instrument Serif",Georgia,serif;font-size:3.25rem;font-weight:40
 .contact-form-status[data-state="success"]{color:var(--accent)}
 .contact-form-status[data-state="error"]{color:#b43e3e}
 :root[data-theme="dark"] .contact-form-status[data-state="error"]{color:#ffaaa1}
+.guestbook{position:relative;max-width:42rem;margin-top:18px;padding:clamp(15px,2vw,20px);overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 68%,transparent),color-mix(in srgb,var(--surface) 38%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.guestbook::before{content:"";position:absolute;top:0;left:clamp(15px,2vw,22px);width:34px;height:2px;background:var(--accent);opacity:.85}
+.guestbook-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.guestbook-title{margin-top:4px;font:400 1.55rem/1.05 "Instrument Serif",Georgia,serif}
+.guestbook-intro{max-width:24rem;margin-top:5px;color:var(--muted);font-size:.7rem;line-height:1.45}
+.guestbook-count{flex:none;padding:5px 8px;border:1px solid var(--line);border-radius:999px;color:var(--teal);font:500 .56rem var(--mono);letter-spacing:.05em}
+.guestbook-form{position:relative;display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:9px;margin-top:12px}
+.guestbook-field{display:grid;min-width:0;gap:6px}
+.guestbook-field label{color:var(--muted);font:500 .65rem var(--mono);letter-spacing:.03em}
+.guestbook-field input,.guestbook-field textarea{width:100%;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--page-bg) 28%,var(--surface));color:var(--text);font:400 .78rem/1.5 var(--font);transition:border-color .2s,box-shadow .2s,background .2s}
+.guestbook-field input:focus-visible,.guestbook-field textarea:focus-visible{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 38%,transparent);outline-offset:1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 9%,transparent);background:var(--surface)}
+.guestbook-field textarea{min-height:68px;resize:vertical}
+.guestbook-message-field,.guestbook-form-actions,.guestbook-form-note{grid-column:1/-1}
+.guestbook-message-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.59rem}
+.guestbook-message-count{flex:none;font:400 .6rem var(--mono);white-space:nowrap}
+.guestbook-trap{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.guestbook-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.guestbook-submit{min-height:37px;padding:7px 12px;font-size:.72rem}
+.guestbook-status{min-height:1.4em;color:var(--muted);font-size:.7rem}
+.guestbook-status[data-state="success"]{color:var(--accent)}
+.guestbook-status[data-state="error"]{color:#b43e3e}
+:root[data-theme="dark"] .guestbook-status[data-state="error"]{color:#ffaaa1}
+.guestbook-form-note{margin-top:-3px;color:var(--muted);font-size:.62rem;line-height:1.45}
+.guestbook-retry{padding:3px 0;color:var(--accent);font-size:.7rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.guestbook-retry[hidden]{display:none}
+.guestbook-entries{display:grid;gap:7px;margin-top:12px}
+.guestbook-empty{padding:12px 10px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:.7rem;text-align:center}
+.guestbook-entry{padding:11px 12px;border:1px solid var(--line);border-radius:7px;background:color-mix(in srgb,var(--surface) 66%,transparent);animation:guestbook-entry-arrive .35s var(--ease) both}
+@keyframes guestbook-entry-arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.guestbook-entry-message{color:var(--text);font-size:.74rem;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.guestbook-entry-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;color:var(--muted);font:400 .58rem var(--mono)}
+.guestbook-entry-name{color:var(--accent);font-weight:500}
+.guestbook-load-status{margin-top:11px;color:var(--muted);font-size:.68rem}
+.guestbook-load-status[data-state="error"]{color:#b43e3e}
+:root[data-theme="dark"] .guestbook-load-status[data-state="error"]{color:#ffaaa1}
 .contact-details .contact-direct{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .contact-direct-label{color:var(--muted);font:500 .64rem var(--mono);letter-spacing:.05em;text-transform:uppercase}
 .contact-direct .mail{margin-top:8px}
@@ -439,6 +474,9 @@ footer a{color:var(--teal);font-weight:500}
   .contact-form{grid-template-columns:1fr}
   .contact-form-heading{align-items:flex-start;flex-direction:column;gap:8px}
   .contact-field-message,.contact-form-note,.contact-form-actions{grid-column:auto}
+  .guestbook-heading{align-items:flex-start}
+  .guestbook-form{grid-template-columns:1fr}
+  .guestbook-message-field,.guestbook-form-actions,.guestbook-form-note{grid-column:auto}
   .tabs{justify-content:space-between;gap:0}
   .tab{flex:0 1 auto;min-width:0;padding:8px 2px;font-size:clamp(.65rem,2.8vw,.7rem);text-align:center;white-space:nowrap}
   .hero{min-height:0;grid-template-columns:1fr;gap:34px;padding:42px 0 58px}
@@ -767,7 +805,45 @@ footer a{color:var(--teal);font-weight:500}
       </form>
     </div>
   </section>
-  </main>
+  <section class="section guestbook-section" aria-labelledby="guestbook-title">
+    <header class="section-heading">
+      <span class="section-number">05</span>
+      <div><p class="section-label">Guestbook</p><h2 id="guestbook-title">Leave a note</h2></div>
+    </header>
+    <div class="section-content">
+      <div class="guestbook">
+        <div class="guestbook-heading">
+          <p class="guestbook-intro">Leave a hello or a quick thought. Approved notes appear here.</p>
+          <span class="guestbook-count" id="guestbook-count">0 NOTES</span>
+        </div>
+        <form class="guestbook-form" id="guestbook-form">
+          <div class="guestbook-field">
+            <label for="guestbook-name">Your name <span aria-hidden="true">(optional)</span></label>
+            <input id="guestbook-name" name="name" type="text" autocomplete="name" maxlength="40" placeholder="Name or stay anonymous">
+          </div>
+          <div class="guestbook-field guestbook-message-field">
+            <label for="guestbook-message">Your note</label>
+            <textarea id="guestbook-message" name="message" rows="3" maxlength="280" placeholder="Leave a little note…" required></textarea>
+            <div class="guestbook-message-meta"><span>Kind notes only · no private info</span><span class="guestbook-message-count" id="guestbook-message-count">0 / 280</span></div>
+          </div>
+          <div class="guestbook-trap" aria-hidden="true">
+            <label for="guestbook-website">Leave this field empty</label>
+            <input id="guestbook-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="guestbook-form-actions">
+            <button class="contact-form-submit guestbook-submit" type="submit">Sign guestbook<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="guestbook-status" id="guestbook-form-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="guestbook-form-note">Reviewed before posting · anonymous is welcome.</p>
+        </form>
+        <div class="guestbook-entries" id="guestbook-entries" role="list" aria-label="Approved guestbook notes"></div>
+        <p class="guestbook-load-status" id="guestbook-load-status" role="status" aria-live="polite">Loading approved notes…</p>
+        <button class="guestbook-retry" id="guestbook-retry" type="button" hidden>Try loading notes again</button>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <aside class="path-journey" id="path-journey" aria-label="Guided portfolio route" hidden>
   <div class="path-journey-copy">
@@ -1413,7 +1489,157 @@ footer a{color:var(--teal);font-weight:500}
     }
   });
 
-
+  var guestbookConfig = {
+    projectUrl: "https://lwedycqdwxnnifekzjqb.supabase.co",
+    publishableKey: "sb_publishable_ViSq3MdVMchJC14InXyV0g_n9P-QieS"
+  };
+  var guestbookForm = document.getElementById("guestbook-form");
+  var guestbookMessage = document.getElementById("guestbook-message");
+  var guestbookMessageCount = document.getElementById("guestbook-message-count");
+  var guestbookFormStatus = document.getElementById("guestbook-form-status");
+  var guestbookLoadStatus = document.getElementById("guestbook-load-status");
+  var guestbookEntries = document.getElementById("guestbook-entries");
+  var guestbookCount = document.getElementById("guestbook-count");
+  var guestbookRetry = document.getElementById("guestbook-retry");
+  var guestbookSubmit = guestbookForm.querySelector('button[type="submit"]');
+  var guestbookEndpoint = new URL("/rest/v1/guestbook_entries", guestbookConfig.projectUrl);
+  function guestbookHeaders() {
+    return {
+      apikey: guestbookConfig.publishableKey,
+      Authorization: "Bearer " + guestbookConfig.publishableKey
+    };
+  }
+  function updateGuestbookMessageCount() {
+    guestbookMessageCount.textContent = guestbookMessage.value.length + " / 280";
+  }
+  function renderGuestbookEntries(entries) {
+    guestbookEntries.replaceChildren();
+    guestbookCount.textContent = entries.length + (entries.length === 1 ? " NOTE" : " NOTES");
+    if (!entries.length) {
+      var empty = document.createElement("p");
+      empty.className = "guestbook-empty";
+      empty.textContent = "No notes yet. Be the first to leave one.";
+      guestbookEntries.appendChild(empty);
+      return;
+    }
+    entries.forEach(function (entry, index) {
+      if (!entry || typeof entry.message !== "string" || !entry.message.trim()) return;
+      var card = document.createElement("article");
+      var message = document.createElement("p");
+      var meta = document.createElement("div");
+      var name = document.createElement("span");
+      card.className = "guestbook-entry";
+      card.setAttribute("role", "listitem");
+      card.style.animationDelay = Math.min(index * 45, 180) + "ms";
+      message.className = "guestbook-entry-message";
+      message.textContent = entry.message;
+      meta.className = "guestbook-entry-meta";
+      name.className = "guestbook-entry-name";
+      name.textContent = typeof entry.name === "string" && entry.name.trim() ? entry.name.trim() : "Anonymous";
+      meta.appendChild(name);
+      if (typeof entry.created_at === "string") {
+        var date = new Date(entry.created_at);
+        if (!Number.isNaN(date.getTime())) {
+          var time = document.createElement("time");
+          time.dateTime = entry.created_at;
+          time.textContent = date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+          meta.appendChild(time);
+        }
+      }
+      card.appendChild(message);
+      card.appendChild(meta);
+      guestbookEntries.appendChild(card);
+    });
+  }
+  async function loadGuestbookEntries() {
+    guestbookLoadStatus.hidden = false;
+    guestbookLoadStatus.dataset.state = "loading";
+    guestbookLoadStatus.textContent = "Loading approved notes…";
+    guestbookRetry.hidden = true;
+    var url = new URL(guestbookEndpoint.href);
+    url.searchParams.set("select", "name,message,created_at");
+    url.searchParams.set("status", "eq.approved");
+    url.searchParams.set("order", "created_at.desc");
+    url.searchParams.set("limit", "6");
+    try {
+      var response = await fetch(url, { headers: guestbookHeaders() });
+      if (!response.ok) {
+        var details = await response.text();
+        throw new Error("Guestbook request failed (" + response.status + "): " + details.slice(0, 240));
+      }
+      var entries = await response.json();
+      if (!Array.isArray(entries)) throw new Error("Guestbook response was not a list.");
+      renderGuestbookEntries(entries);
+      guestbookLoadStatus.dataset.state = "success";
+      guestbookLoadStatus.textContent = "";
+      guestbookLoadStatus.hidden = true;
+    } catch (error) {
+      console.error("Could not load approved guestbook notes.", error);
+      guestbookLoadStatus.dataset.state = "error";
+      guestbookLoadStatus.textContent = "Guestbook notes couldn’t load right now. Please try again.";
+      guestbookLoadStatus.hidden = false;
+      guestbookRetry.hidden = false;
+    }
+  }
+  guestbookMessage.addEventListener("input", function () {
+    guestbookMessage.setCustomValidity("");
+    updateGuestbookMessageCount();
+  });
+  guestbookRetry.addEventListener("click", loadGuestbookEntries);
+  guestbookForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var message = guestbookMessage.value.trim();
+    var websiteTrap = document.getElementById("guestbook-website");
+    if (websiteTrap.value.trim()) {
+      guestbookFormStatus.dataset.state = "error";
+      guestbookFormStatus.textContent = "Please leave the website field empty.";
+      websiteTrap.value = "";
+      return;
+    }
+    if (!message) {
+      guestbookMessage.setCustomValidity("Please enter a note before signing.");
+      guestbookMessage.reportValidity();
+      guestbookFormStatus.dataset.state = "error";
+      guestbookFormStatus.textContent = "Add a note before signing the guestbook.";
+      guestbookMessage.focus();
+      return;
+    }
+    guestbookMessage.setCustomValidity("");
+    guestbookSubmit.disabled = true;
+    guestbookForm.setAttribute("aria-busy", "true");
+    guestbookFormStatus.dataset.state = "sending";
+    guestbookFormStatus.textContent = "Saving your note…";
+    try {
+      var response = await fetch(guestbookEndpoint, {
+        method: "POST",
+        headers: Object.assign(guestbookHeaders(), {
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        }),
+        body: JSON.stringify({
+          name: document.getElementById("guestbook-name").value.trim() || null,
+          message: message,
+          status: "pending"
+        })
+      });
+      if (!response.ok) {
+        var details = await response.text();
+        throw new Error("Guestbook submission failed (" + response.status + "): " + details.slice(0, 240));
+      }
+      guestbookForm.reset();
+      updateGuestbookMessageCount();
+      guestbookFormStatus.dataset.state = "success";
+      guestbookFormStatus.textContent = "Thank you. Your note is saved and will appear after approval.";
+    } catch (error) {
+      console.error("Could not save guestbook note.", error);
+      guestbookFormStatus.dataset.state = "error";
+      guestbookFormStatus.textContent = "Your note couldn’t be saved. Please try again in a moment.";
+    } finally {
+      guestbookSubmit.disabled = false;
+      guestbookForm.setAttribute("aria-busy", "false");
+    }
+  });
+  loadGuestbookEntries();
 })();
 </script>
 </body>
